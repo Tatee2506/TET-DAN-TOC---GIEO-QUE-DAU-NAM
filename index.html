@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gieo Quẻ Đầu Năm 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, #b30000, #5a0000);
+      color: #fffaf0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .container {
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      backdrop-filter: blur(10px);
+      position: relative;
+    }
+    .tet-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><text x="0" y="90" font-size="90">🌸</text></svg>');
+      opacity: 0.06;
+      z-index: 0;
+    }
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+    .logos {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .logo {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 50%;
+    }
+    .club-logo {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 12px;
+      background: gold;
+      border-radius: 50%;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      margin: 8px 0;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin: 6px 0 16px;
+      color: #ffd27d;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 999px;
+      border: none;
+      font-size: 16px;
+      background: linear-gradient(135deg, #ffd27d, #ffb703);
+      color: #5a0000;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.12);
+      display: none;
+    }
+    .result h3 {
+      font-family: 'Playfair Display', serif;
+      color: #ffd27d;
+      margin-bottom: 8px;
+    }
+    .poem {
+      font-style: italic;
+      margin-bottom: 8px;
+      white-space: pre-line;
+    }
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  </style>
+</head>
+<body style="margin:0;font-family:'Segoe UI',sans-serif;background:linear-gradient(180deg,#7a0c0c,#a31515,#7a0c0c);color:#fff;overflow-x:hidden;">
+<div style=\"position:fixed;top:-40px;left:-40px;width:200px;height:200px;border-radius:50%;border:4px solid rgba(255,215,100,0.15);z-index:0;\"></div>
+<div style=\"position:fixed;top:20px;right:-60px;width:260px;height:260px;border-radius:50%;border:4px solid rgba(255,215,100,0.12);z-index:0;\"></div>
+  <div class="container">
+    <div class="tet-pattern"></div>
+    <div class="content">
+      
+        <div class="logo"></div>
+        <div class="logo"></div>
+        <div class="logo"></div>
+      </div>
+      
+      <h1 style="font-size:30px;font-weight:900;letter-spacing:2px;text-align:center;margin-bottom:6px">TẾT DÂN TỘC 2026</h1>
+<h2 style="font-size:26px;font-weight:800;letter-spacing:1.5px;text-align:center;margin:4px 0 12px">SƠN LÂM VỌNG XUÂN</h2>
+<h3 style="font-size:22px;font-weight:700;text-align:center;margin-bottom:14px">GIEO QUẺ ĐẦU NĂM</h3>  </h1>
+      <h2>GIEO QUẺ ĐẦU NĂM</h2>
+      <label>Nhập số quẻ bạn rút được bạn đã rút được (1–50)</label>
+      <input type="number" id="number" min="1" max="50" />
+      <button onclick="drawFortune()">Gieo quẻ</button>
+      
+      <div class="result" id="result" style="animation:fadeIn 0.8s ease">
+        <h3 id="title"></h3>
+        <div class="poem" id="poem"></div>
+        <div><strong>Giải nghĩa:</strong> <span id="meaning"></span></div>
+      </div>
+    </div>
+  </div>
+
+<audio id="music" autoplay loop loop src="https://cdn.pixabay.com/audio/2022/03/15/audio_5f2c6c8d3a.mp3"></audio>
+<script>
+const fortunes = {
+  1:[{title:'Học tập',poem:'Trang sách mở giữa xuân xanh,
+Hỏi ai bền chí, hỏi ai qua loa.',meaning:'Kết quả học tập năm nay phụ thuộc nhiều vào thái độ.'},{title:'Công việc',poem:'Việc nhỏ làm trọn từng ngày,
+Việc lớn rồi cũng theo tay mà thành.',meaning:'Hoàn thành tốt việc nhỏ sẽ tạo nền cho thành công lớn.'}],
+  2:[{title:'Tình duyên',poem:'Chẳng cần lời hứa cao xa,
+Chỉ cần ở lại khi ta cần người.',meaning:'Tình cảm bền vững đến từ sự hiện diện và thấu hiểu.'},{title:'Gia đạo',poem:'Nhà yên chẳng bởi giàu sang,
+Mà vì biết nhịn, biết nhường lẫn nhau.',meaning:'Gia đình hòa thuận nhờ sự cảm thông.'}],
+  3:[{title:'Tiền tài',poem:'Có tiền chớ vội tiêu nhanh,
+Để dành khi gió trở canh giữa mùa.',meaning:'Nên có khoản dự phòng tài chính.'},{title:'Sức khỏe',poem:'Xuân còn trẻ, chớ coi thường,
+Một lần quá sức, mười đường lo âu.',meaning:'Đừng đánh đổi sức khỏe lấy thành tích.'}],
+  4:[{title:'Học tập',poem:'Học không cốt thắng người ta,
+Chỉ mong hôm nay hơn ta hôm qua.',meaning:'So sánh với chính mình giúp tiến bộ.'},{title:'Công việc',poem:'Giữa dòng giữ vững tay chèo,
+Sóng to mấy đợt rồi đều lặng thôi.',meaning:'Áp lực sẽ qua nếu giữ bình tĩnh.'}],
+  5:[{title:'Tình duyên',poem:'Người thương chẳng ở lời hoa,
+Mà ở cách họ cùng ta qua ngày.',meaning:'Hành động quan trọng hơn lời nói.'},{title:'Gia đạo',poem:'Một câu nhẫn, bớt ưu phiền,
+Một lời hiểu, ấm yên cửa nhà.',meaning:'Nhường nhịn giúp gia đình êm ấm.'}],
+  6:[{title:'Tiền tài',poem:'Lộc không đến bởi may rơi,
+Mà do tích góp từng lời từng công.',meaning:'Thu nhập đến từ sự chăm chỉ.'},{title:'Sức khỏe',poem:'Giữ thân như giữ ngọc ngà,
+Vỡ rồi khó hàn như xưa ban đầu.',meaning:'Hãy bảo vệ sức khỏe từ sớm.'}],
+  7:[{title:'Học tập',poem:'Có khi học chậm hơn người,
+Nhưng đi đến cuối mới rồi mới hay.',meaning:'Mỗi người có nhịp độ riêng.'},{title:'Công việc',poem:'Việc quen tay, chớ đổi liền,
+Giữ cho vững nhịp, thời duyên sẽ về.',meaning:'Ổn định giúp tích lũy kinh nghiệm.'}],
+  8:[{title:'Tình duyên',poem:'Có duyên chưa chắc đã gần,
+Có lòng mới giữ được chân lâu dài.',meaning:'Sự quan tâm quan trọng hơn cảm xúc ban đầu.'},{title:'Gia đạo',poem:'Nhà đông chẳng sợ thiếu phần,
+Chỉ sợ thiếu tiếng ân cần hỏi han.',meaning:'Quan tâm giúp gia đình gắn kết.'}],
+  9:[{title:'Tiền tài',poem:'Biết đủ là đã giàu rồi,
+Tham thêm quá sức hóa lo giữa đời.',meaning:'Hài lòng giúp cuộc sống nhẹ nhàng.'},{title:'Sức khỏe',poem:'Thân mệt chẳng bởi việc nhiều,
+Mà vì lo nghĩ quá điều trong tâm.',meaning:'Giữ tinh thần thoải mái.'}],
+  10:[{title:'Học tập',poem:'Đường học rộng, lối không xa,
+Chỉ cần kiên nhẫn, chẳng lo lạc đường.',meaning:'Bạn đang đi đúng hướng.'},{title:'Công việc',poem:'Việc đến đừng ngại khó khăn,
+Qua rồi mới thấy bản thân lớn dần.',meaning:'Thử thách giúp trưởng thành.'}],
+  11:[{title:'Học tập',poem:'Học như trồng một mầm cây,
+Chưa xanh hôm nay, nhưng mai sẽ vươn.',meaning:'Kiên trì sẽ cho kết quả.'},{title:'Công việc',poem:'Đừng ngại bắt đầu từ thấp,
+Bậc cao nào chẳng bước từ chân.',meaning:'Khởi đầu khiêm tốn là cần thiết.'}],
+  12:[{title:'Tình duyên',poem:'Gặp nhau không bởi tình cờ,
+Mà do hai phía cùng chờ cùng mong.',meaning:'Quan hệ tốt cần nỗ lực hai phía.'},{title:'Gia đạo',poem:'Bữa cơm đủ mặt người quen,
+Còn hơn mâm cỗ thiếu lời hỏi han.',meaning:'Gia đình quý ở sự hiện diện.'}],
+  13:[{title:'Tiền tài',poem:'Tiền vào chậm, chớ buồn lo,
+Bền lâu mới quý hơn là nhất thời.',meaning:'Ổn định lâu dài là điều tốt.'},{title:'Sức khỏe',poem:'Ngủ yên một giấc đủ dài,
+Hơn bao thuốc bổ dùng hoài chẳng xong.',meaning:'Nghỉ ngơi rất quan trọng.'}],
+  14:[{title:'Học tập',poem:'Hỏi khi chưa hiểu mới khôn,
+Giấu điều không biết chỉ thêm lạc đường.',meaning:'Đừng ngại hỏi.'},{title:'Công việc',poem:'Chọn việc hợp sức, hợp tâm,
+Đường dài sẽ bớt gian nan gập ghềnh.',meaning:'Chọn việc phù hợp năng lực.'}],
+  15:[{title:'Tình duyên',poem:'Chậm một nhịp chẳng sao đâu,
+Miễn là lòng vẫn cùng nhau một đường.',meaning:'Tình cảm cần thời gian.'},{title:'Gia đạo',poem:'Nhà yên bởi tiếng cười chung,
+Không vì tranh đúng, tranh sai từng điều.',meaning:'Không hơn thua giúp gia đình vui.'}],
+  16:[{title:'Tiền tài',poem:'Có đồng nên nhớ ngày sau,
+Phòng khi trái gió, mưa ngâu giữa mùa.',meaning:'Nên tiết kiệm.'},{title:'Sức khỏe',poem:'Ăn đều, ngủ sớm, vận thân,
+Ba điều giản dị giữ xuân dài lâu.',meaning:'Lối sống lành mạnh.'}],
+  17:[{title:'Học tập',poem:'Sai rồi sửa, chẳng phải hèn,
+Không sai mới đáng lo hơn trên đời.',meaning:'Sai lầm giúp học tốt hơn.'},{title:'Công việc',poem:'Việc nhiều chớ vội than phiền,
+Sắp xếp cho gọn, ắt liền thảnh thơi.',meaning:'Quản lý thời gian tốt.'}],
+  18:[{title:'Tình duyên',poem:'Thương nhau chẳng bởi lời hay,
+Mà do cách giữ nhau ngày gió mưa.',meaning:'Cùng nhau vượt khó.'},{title:'Gia đạo',poem:'Có khi im lặng là khôn,
+Để lòng nguôi bớt, chuyện còn đường lui.',meaning:'Biết dừng đúng lúc.'}],
+  19:[{title:'Tiền tài',poem:'Lộc không đến bởi vội vàng,
+Mà do uy tín xếp hàng theo sau.',meaning:'Uy tín mang lại cơ hội.'},{title:'Sức khỏe',poem:'Thân quen vận động mỗi ngày,
+Bệnh tật tự khắc lánh xa cửa nhà.',meaning:'Vận động đều đặn.'}],
+  20:[{title:'Học tập',poem:'Đến lúc nhìn lại đường xưa,
+Thấy mình đã khác, đã vừa lớn lên.',meaning:'Bạn đang tiến bộ.'},{title:'Công việc',poem:'Cơ hội đến lúc không ngờ,
+Chuẩn bị đủ, ắt thời cơ trong tay.',meaning:'Hãy luôn sẵn sàng.'}],
+  50:[{title:'Học tập',poem:'Khép năm cũ, mở năm nay,
+Mang theo kinh nghiệm, dựng xây tháng ngày.',meaning:'Năm mới là cơ hội phát triển.'},{title:'Công việc',poem:'Xuân về việc mới mở ra,
+Giữ tâm ngay thẳng, đường xa hóa gần.',meaning:'Giữ sự tử tế giúp thuận lợi.'}]
+};
+
+function toggleMusic(){const m=document.getElementById('music');m.paused?m.play():m.pause();}
+
+function drawFortune() {
+  const n = document.getElementById('number').value;
+  if (!fortunes[n]) {
+    alert('Số quẻ không hợp lệ hoặc chưa được cấu hình!');
+    return;
+  }
+  const pair = fortunes[n];
+  const chosen = pair[Math.floor(Math.random() * pair.length)];
+  document.getElementById('title').innerText = 'Quẻ ' + chosen.title;
+  document.getElementById('poem').innerText = chosen.poem;
+  document.getElementById('meaning').innerText = chosen.meaning;
+  document.getElementById('result').style.display = 'block';
+}
+</script>
+<footer style="margin-top:40px;font-size:13px;opacity:0.9;text-align:center;line-height:1.6">
+  <hr style="border:none;border-top:1px dashed rgba(255,255,255,0.4);margin:18px 0">
+  <div style="font-weight:700">EQUALITY CLUB – CÂU LẠC BỘ THÚC ĐẨY BÌNH ĐẲNG GIỚI</div>
+  <div>Email: <a href="mailto:clbthucdaybinhdangg ioi.ou@gmail.com" style="color:#ffd54f">clbthucdaybinhdanggioi.ou@gmail.com</a></div>
+  <div>Fanpage: EQUALITY CLUB – CÂU LẠC BỘ THÚC ĐẨY BÌNH ĐẲNG GIỚI</div>
+  <div style="margin-top:6px;font-style:italic">Chúc bạn một năm mới an khang – vạn sự như ý 🌸</div>
+</footer>
+</body>
+</html>
